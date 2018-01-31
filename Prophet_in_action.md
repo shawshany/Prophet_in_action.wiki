@@ -1,4 +1,5 @@
 # 引言
+
 去年Facebook开源了一套时许预测工具叫做[Prophet](https://facebook.github.io/prophet/)。Prophet是一个预测时间序列数据的模型。 它基于一个自加性模型，用来拟合年、周、季节以及假期等非线性趋势。 它在至少有一年历史数据的日常周期性数据，效果最好。 Prophet对缺失值，趋势的转变和大量的异常值是有极强的鲁棒性。Prophet中文翻译是：“先知”。名字还是挺贴切的。在看完本篇文章后，你将会知道：
 >* Prophet有什么亮点
 >* Prophet是怎么工作的
@@ -6,6 +7,7 @@
 
 
 # 为什么会发布这套工具
+
 预测是一项数据科学任务，是组织内许多活动的核心。 例如，Facebook这样的大型组织必须参与容量规划，以有效分配稀缺资源和目标设置，以便衡量相对于基线的性能。 
 得到高质量的预测对于任何机器或大多数分析师来说都不是一个简单的问题。 在现实生活中，我做了不少商业预测，归纳总结发现，预测任务有两大核心问题：
 >* 完全自动化的预测技术往往都比较“脆弱”，不是太灵活，对一些问题缺乏有效的假设以及启发式的思路
@@ -17,6 +19,7 @@
 Prophet解决的“规模”问题，其实本质上是在完成时序预测任务时面临的各种复杂情况，Prophet能够适用于多种业务场景下的预测。
 
 # Prophet的亮点
+
 
 当你做了很多时序预测任务时，你就会发现，并不是所有的任务都能用一个预测流程来解决。“一招鲜，吃遍天”在数据科学里是行不通的。通过分析平时我们做时序任务时遇到的问题，我们发现给定的时序数据有以下几个特点：
 >* 观察值是按每小时或每天或每周或每月给出的一段历史数据
@@ -34,6 +37,7 @@ Prophet通过将全自动预测与在线学习相结合从而保证了该工具�
 >* Prophet是为非专家们"量身定制"的。为什么这么说呢？你利用Prophet可以直接通过修改季节参数来拟合季节性，修改趋势参数来拟合趋势信息，指定假期来拟合假期信息等等。
 
 # Prophet是如何工作的
+
 本质上讲，Prophet是由四个组件组成的[自加性回归模型](https://en.wikipedia.org/wiki/Additive_model)：
 >* 分段线性或逻辑增长曲线趋势。 Prophet通过从数据中选择改变点，自动检测趋势的变化。
 >* 用傅里叶级数模拟每年的季节性分量。
@@ -44,7 +48,9 @@ Prophet其中最重要的思想就是曲线拟合，这与传统的时序预测�
 
 # 如何使用Prophet
 
+
 ## 安装
+
 因为Prophet已经发布在PyPI上了，所以我们可以通过pip进行安装：
 ```
 $ pip install fbprophet
@@ -53,8 +59,7 @@ $ pip install fbprophet
 
 ## 快速启动
 Prophet遵循sklearn模型API。 我们创建一个prophet类的实例，然后调用它的fit和predict方法。
-Prophet的输入必须包含两列数据：ds和y，其中ds是时间戳列，必须是时间信息；y列必须是数值，代表我们需要预测的信息
-首先我们获取数据：这里我们采用官网给出的[Peyton Manning](https://en.wikipedia.org/wiki/Peyton_Manning)这个维基百科页面日常被访问的数据（[下载链接](https://github.com/facebook/prophet/blob/master/examples/example_wp_peyton_manning.csv)）。
+Prophet的输入必须包含两列数据：ds和y，其中ds是时间戳列，必须是时间信息；y列必须是数值，代表我们需要预测的信息。首先我们获取数据：这里我们采用官网给出的[Peyton Manning](https://en.wikipedia.org/wiki/Peyton_Manning)这个维基百科页面日常被访问的数据（[下载链接](https://github.com/facebook/prophet/blob/master/examples/example_wp_peyton_manning.csv)）。
 然后我们导入相关库以及数据：
 ```python
 # Python
@@ -316,12 +321,7 @@ forecast.tail()
 ```python
 m.plot(forecast)
 ```
-
-
-
-
-![png](http://img.blog.csdn.net/20180131164729446?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvdTAxMDY2NTIxNg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-
+![这里写图片描述](http://img.blog.csdn.net/20180131191233473?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvdTAxMDY2NTIxNg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 
 
@@ -329,16 +329,14 @@ m.plot(forecast)
 m.plot_components(forecast)
 ```
 
-
-
-
-![png](http://img.blog.csdn.net/20180131164719749?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvdTAxMDY2NTIxNg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-
+![这里写图片描述](http://img.blog.csdn.net/20180131191240769?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvdTAxMDY2NTIxNg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 
 # 不同业务场景下的预测效果
+
 这一小节，我们基于不同业务场景，看看Prophet的预测效果好不好。
 ## 饱和性预测
+
 这里通过制定预测值的上限、下限，从而来进行饱和性预测
 
 ```python
